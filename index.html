@@ -1,70 +1,29 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <title>My Portfolio</title>
-        <meta viewport="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <div class="main">
-            <nav>
-                <div>LOKI</div>
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#home">About</a></li>
-                    <li><a href="#Skills">Skills</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                    
-                </ul>
-            </nav>
-            <div class="info">
-                <h3>Hi, I'm <span>Lewis</span></h3>
-                <h1>Web Developer</h1>
-                <h3>Web designer and developer from Nairobi,Kenya.
-                    I create <br> designs and websites that offer solutions<br>
-                    to busineses online.</h3>
-                    <a href="#">Get in Touch</a>
-            </div>
-            <div class="image">
-                <div><a href="#">Skills</a></div>
-                <div><a href="">Certifications</a></div>
-                <div><a href="">Projects</a></div>
-                <div><a href="#">Contact</a></div>
-                
-
-
-            </div>
-            
-        </div>
-        <div class="skills" id="Skills">
-            <h1>Skills</h1>
-            <ol>
-                <li>HTML 5</li>
-                <p>I have a good mastery of HTML 5 thus able to design well-structured web pages.</p>
-                <li>CSS</li>
-                <p>Gridbox , Flexbox, Positioning</p>
-                <li>Javascript</li>
-                
-            </ol>
-            
-
-        </div>
-        
-        <div id="contact">
-            <h2>Contact Me</h2>
-            <form action="submit_form.php" method="POST">
-                <input type="text" name="name" placeholder="Your Name" required>
-                <input type="email" name="email" placeholder="Your Email" required>
-                <textarea name="message" placeholder="Your Message" maxlength="1000" required></textarea>
-                <button type="submit">Send Message</button>
-            </form>
-            <p>Or reach me at: <a href="mailto">lokiyule@gmail.com</a></p>
-        </div>
-
-
-    </body>
-
-
-
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lewis Robert Nakhungu — Full-Stack Software Engineer & Product Consultant</title>
+    <meta
+      name="description"
+      content="Full-stack software engineer and freelance product consultant in Nairobi. Engineering business CRMs, M-Pesa storefronts, multi-tenant SaaS, enterprise browser extensions, and real-time web apps."
+    />
+    <meta property="og:title" content="Lewis Robert Nakhungu — Full-Stack Software Engineer & Product Consultant" />
+    <meta
+      property="og:description"
+      content="Production web platforms, CRMs, multi-tenant POS SaaS, enterprise browser extensions, and real-time web apps."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="antialiased selection:bg-slate-900 selection:text-white dark:selection:bg-emerald-400 dark:selection:text-slate-950">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
