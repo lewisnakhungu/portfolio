@@ -47,6 +47,22 @@ export interface EngagementModel {
   description: string;
   points: string[];
   featured?: boolean;
+  ctaLabel: string;
+  defaultTopic: string;
+  defaultBudget: string;
+}
+
+export interface ProcessStep {
+  step: string;
+  title: string;
+  detail: string;
+  deliverable: string;
+  accent: AccentTheme;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
 }
 
 export const PROFILE = {
@@ -66,12 +82,12 @@ export const PROFILE = {
   responseSla: "Replies within 24 hours via WhatsApp or Email",
 };
 
-export const CATEGORY_TABS: { id: ProjectCategory; label: string }[] = [
-  { id: "all", label: "All Fields (4)" },
-  { id: "saas-pos", label: "SaaS & Inventory POS" },
-  { id: "crm-fintech", label: "CRM & FinTech" },
-  { id: "browser-enterprise", label: "Enterprise Extensions" },
-  { id: "realtime-web", label: "Real-Time Web" },
+export const CATEGORY_TABS: { id: ProjectCategory; label: string; accent?: AccentTheme }[] = [
+  { id: "all", label: "All Fields" },
+  { id: "crm-fintech", label: "CRM & FinTech", accent: "amber" },
+  { id: "saas-pos", label: "SaaS & Inventory POS", accent: "emerald" },
+  { id: "browser-enterprise", label: "Enterprise Extensions", accent: "indigo" },
+  { id: "realtime-web", label: "Real-Time Web", accent: "sky" },
 ];
 
 export const ACCENT_STYLES: Record<
@@ -83,39 +99,59 @@ export const ACCENT_STYLES: Record<
     dot: string;
     ring: string;
     softBg: string;
+    topBar: string;
+    iconBox: string;
+    activeTab: string;
+    metricBg: string;
   }
 > = {
   emerald: {
-    pill: "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300",
-    borderHover: "hover:border-emerald-400/70 dark:hover:border-emerald-500/50",
+    pill: "border-emerald-200/90 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300",
+    borderHover: "hover:border-emerald-400/75 dark:hover:border-emerald-500/50",
     text: "text-emerald-700 dark:text-emerald-400",
     dot: "bg-emerald-500",
     ring: "ring-emerald-500/20",
-    softBg: "bg-emerald-50 dark:bg-emerald-500/10",
+    softBg: "bg-emerald-50/80 dark:bg-emerald-500/10",
+    topBar: "from-emerald-500 via-teal-500 to-emerald-400",
+    iconBox: "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/25",
+    activeTab: "bg-emerald-700 text-white shadow-xs dark:bg-emerald-500 dark:text-slate-950",
+    metricBg: "border-emerald-200/60 bg-emerald-50/45 dark:border-emerald-500/20 dark:bg-emerald-500/[0.06]",
   },
   amber: {
-    pill: "border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300",
-    borderHover: "hover:border-amber-400/70 dark:hover:border-amber-500/50",
+    pill: "border-amber-200/90 bg-amber-50 text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300",
+    borderHover: "hover:border-amber-400/75 dark:hover:border-amber-500/50",
     text: "text-amber-700 dark:text-amber-400",
     dot: "bg-amber-500",
     ring: "ring-amber-500/20",
-    softBg: "bg-amber-50 dark:bg-amber-500/10",
+    softBg: "bg-amber-50/80 dark:bg-amber-500/10",
+    topBar: "from-amber-500 via-orange-500 to-amber-400",
+    iconBox: "bg-amber-50 text-amber-700 ring-1 ring-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/25",
+    activeTab: "bg-amber-600 text-white shadow-xs dark:bg-amber-400 dark:text-slate-950",
+    metricBg: "border-amber-200/60 bg-amber-50/45 dark:border-amber-500/20 dark:bg-amber-500/[0.06]",
   },
   indigo: {
-    pill: "border-indigo-200 bg-indigo-50 text-indigo-800 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300",
-    borderHover: "hover:border-indigo-400/70 dark:hover:border-indigo-500/50",
+    pill: "border-indigo-200/90 bg-indigo-50 text-indigo-800 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300",
+    borderHover: "hover:border-indigo-400/75 dark:hover:border-indigo-500/50",
     text: "text-indigo-700 dark:text-indigo-400",
     dot: "bg-indigo-500",
     ring: "ring-indigo-500/20",
-    softBg: "bg-indigo-50 dark:bg-indigo-500/10",
+    softBg: "bg-indigo-50/80 dark:bg-indigo-500/10",
+    topBar: "from-indigo-600 via-violet-500 to-indigo-400",
+    iconBox: "bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/80 dark:bg-indigo-500/15 dark:text-indigo-300 dark:ring-indigo-500/25",
+    activeTab: "bg-indigo-700 text-white shadow-xs dark:bg-indigo-400 dark:text-slate-950",
+    metricBg: "border-indigo-200/60 bg-indigo-50/45 dark:border-indigo-500/20 dark:bg-indigo-500/[0.06]",
   },
   sky: {
-    pill: "border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300",
-    borderHover: "hover:border-sky-400/70 dark:hover:border-sky-500/50",
+    pill: "border-sky-200/90 bg-sky-50 text-sky-800 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300",
+    borderHover: "hover:border-sky-400/75 dark:hover:border-sky-500/50",
     text: "text-sky-700 dark:text-sky-400",
     dot: "bg-sky-500",
     ring: "ring-sky-500/20",
-    softBg: "bg-sky-50 dark:bg-sky-500/10",
+    softBg: "bg-sky-50/80 dark:bg-sky-500/10",
+    topBar: "from-sky-500 via-cyan-500 to-blue-500",
+    iconBox: "bg-sky-50 text-sky-700 ring-1 ring-sky-200/80 dark:bg-sky-500/15 dark:text-sky-300 dark:ring-sky-500/25",
+    activeTab: "bg-sky-700 text-white shadow-xs dark:bg-sky-400 dark:text-slate-950",
+    metricBg: "border-sky-200/60 bg-sky-50/45 dark:border-sky-500/20 dark:bg-sky-500/[0.06]",
   },
 };
 
@@ -326,77 +362,140 @@ export const ENGAGEMENT_MODELS: EngagementModel[] = [
   {
     title: "Fixed-Scope Project",
     cadence: "2 – 8 Weeks",
-    description:
-      "Clear written scope, milestone schedule, and a production-deployed system you own 100%.",
+    description: "Clear written scope, milestone schedule, and a production-deployed system you own 100%.",
     points: [
       "Defined deliverables & transparent pricing before code starts",
       "Weekly live staging previews you can test on desktop & phone",
       "Full GitHub handover, docs & Vercel/cloud deployment",
     ],
     featured: true,
+    ctaLabel: "Request Fixed-Scope Estimate",
+    defaultTopic: "Custom Web App / SaaS",
+    defaultBudget: "$1,000 – $3,000",
   },
   {
     title: "Monthly Product Retainer",
     cadence: "Ongoing Partner",
-    description:
-      "Dedicated senior engineering capacity for startups and businesses shipping continuously.",
+    description: "Dedicated senior engineering capacity for startups and businesses shipping continuously.",
     points: [
       "Consistent weekly feature delivery & UI/UX polish",
       "Payment, database & API maintenance as customer volume grows",
       "Direct WhatsApp & Slack/email access with fast turnaround",
     ],
+    ctaLabel: "Discuss a Retainer",
+    defaultTopic: "CRM & Business Automation",
+    defaultBudget: "Monthly Retainer",
   },
   {
     title: "Technical Audit & Rescue",
     cadence: "1 – 2 Weeks",
-    description:
-      "Harden an existing web app, fix broken checkout/auth flows, or modernize cluttered UX.",
+    description: "Harden an existing web app, fix broken checkout/auth flows, or modernize cluttered UX.",
     points: [
       "Database transaction, RBAC & payment reliability review",
       "Automated regression tests & critical production fixes",
       "Clear engineering roadmap for your next growth phase",
     ],
+    ctaLabel: "Book a Technical Audit",
+    defaultTopic: "Technical Audit / Rescue",
+    defaultBudget: "Under $1,000",
   },
 ];
 
-export const PROCESS_STEPS = [
+export const PROCESS_STEPS: ProcessStep[] = [
   {
     step: "01",
     title: "Discovery & Business Scope",
+    accent: "amber",
     detail:
       "We clarify your revenue goals, user roles, edge cases, and operational bottlenecks — whether commerce, SaaS, or clinical.",
+    deliverable: "Written Scope & Milestones",
   },
   {
     step: "02",
     title: "Architecture & UI Blueprint",
+    accent: "indigo",
     detail:
       "I design the data model, security boundaries, and interface flows upfront so every screen serves a concrete purpose.",
+    deliverable: "DB Schema & UI Flows",
   },
   {
     step: "03",
     title: "Weekly Live Builds",
+    accent: "emerald",
     detail:
       "You review working staging links every week, test real flows early, and steer priorities while iteration is fast.",
+    deliverable: "Weekly Staging Preview",
   },
   {
     step: "04",
     title: "Testing, Launch & Support",
+    accent: "sky",
     detail:
       "Automated checks, clean production rollout, documentation, and post-launch support so your team runs smoothly.",
+    deliverable: "Live Deploy + Full Repo",
   },
 ];
 
-export const STACK_GROUPS = [
+export const PRINCIPLES = [
+  {
+    title: "Transactional Safety",
+    detail: "Atomic SQL locks, verified payment callbacks, and strict RBAC so revenue and inventory stay accurate.",
+    accent: "amber" as AccentTheme,
+  },
+  {
+    title: "Workflow-First UX",
+    detail: "Interfaces designed for busy staff on real screens — fast keyboard paths, clear hierarchy, zero clutter.",
+    accent: "emerald" as AccentTheme,
+  },
+  {
+    title: "Full Client Ownership",
+    detail: "Clean TypeScript codebases pushed directly to your GitHub and deployed to your own cloud accounts.",
+    accent: "indigo" as AccentTheme,
+  },
+];
+
+export const STACK_GROUPS: { title: string; accent: AccentTheme; items: string[] }[] = [
   {
     title: "Frontend & Extensions",
+    accent: "indigo",
     items: ["React 19", "Next.js 16", "TypeScript", "Tailwind CSS v4", "Vite", "Offline PWA", "Chrome/Firefox MV3"],
   },
   {
     title: "Backend, Data & Testing",
+    accent: "emerald",
     items: ["PostgreSQL (Neon)", "Drizzle ORM", "Prisma", "Auth.js / RBAC", "SQL Transactions", "PGlite / Vitest"],
   },
   {
     title: "Payments, Real-Time & Cloud",
+    accent: "amber",
     items: ["PayHero M-Pesa", "OpenMRS / FHIR R4", "Jitsi Meet Video", "Vercel & Blob Storage", "jsPDF & Recharts", "Sentry"],
+  },
+];
+
+export const FAQS: FaqItem[] = [
+  {
+    question: "How are projects priced and paid?",
+    answer:
+      "Fixed-scope projects are broken into clear milestones (typically 40% kickoff, 30% staging preview, 30% production handover). Monthly retainers are billed upfront each month. Both Kenyan (M-Pesa / bank transfer) and international payment options are supported.",
+  },
+  {
+    question: "Do I own 100% of the code, database, and hosting accounts?",
+    answer:
+      "Yes — always. Everything is deployed under your Vercel, Neon/PostgreSQL, domain, and GitHub accounts with clean documentation so your business is never locked into a vendor.",
+  },
+  {
+    question: "Can you integrate M-Pesa (PayHero / Daraja) or fix an existing codebase?",
+    answer:
+      "Yes. I regularly integrate verified M-Pesa payment flows, audit auth/RBAC boundaries, resolve inventory race conditions, and modernize slow UIs inside existing Next.js, React, or PostgreSQL apps.",
+  },
+  {
+    question: "Do you work with international clients outside Kenya?",
+    answer:
+      "Yes. I'm based in Nairobi (EAT / UTC+3), which overlaps cleanly with European business hours and East Coast US mornings. Async updates, Loom/staging previews, and WhatsApp/Slack check-ins keep communication effortless.",
+  },
+  {
+    question: "What happens after we launch?",
+    answer:
+      "Every launch includes a post-launch stabilization window to fix any edge cases quickly, plus optional monthly retainer support if you want ongoing feature development, monitoring, and upgrades.",
   },
 ];
