@@ -18,6 +18,9 @@ export interface Project {
   status: string;
   accent: AccentTheme;
   previewType: PreviewType;
+  previewImage: string;
+  displayUrl: string;
+  embeddable?: boolean;
   summary: string;
   challenge: string;
   solution: string;
@@ -163,9 +166,12 @@ export const PROJECTS: Project[] = [
     category: "crm-fintech",
     fieldLabel: "CRM & FinTech Commerce",
     domainTag: "B2B / Service Commerce",
-    status: "Private Client Build",
+    status: "Live Storefront",
     accent: "amber",
     previewType: "crm",
+    previewImage: "/previews/crm.webp",
+    displayUrl: "crm-eight-olive-20.vercel.app",
+    embeddable: true,
     summary:
       "A full-stack storefront and operations CRM engineered for client quoting, service bookings, and inventory-backed e-commerce — powered by atomic PostgreSQL stock reservations, strict Auth.js ownership isolation, PayHero M-Pesa payments, PDF quotes, and a PGlite regression suite.",
     challenge:
@@ -195,6 +201,7 @@ export const PROJECTS: Project[] = [
       "jsPDF",
       "Recharts",
     ],
+    liveUrl: "https://crm-eight-olive-20.vercel.app",
     isPrivateRepo: true,
     inquiryTopic: "CRM & Business Automation",
   },
@@ -208,6 +215,9 @@ export const PROJECTS: Project[] = [
     status: "Live in Production",
     accent: "emerald",
     previewType: "afyastock",
+    previewImage: "/previews/afyastock.webp",
+    displayUrl: "afyastock.com",
+    embeddable: false,
     summary:
       "A multi-tenant point-of-sale and stock control SaaS built for Kenyan pharmacies and health facilities — uniting KEML/KEMSA + brand-alias search, strict FEFO batch dispensing, role-based tenancy, bulk CSV/Excel/photo-OCR delivery ingestion, and offline PWA reliability.",
     challenge:
@@ -226,26 +236,29 @@ export const PROJECTS: Project[] = [
       { label: "Uptime Mode", value: "Offline PWA" },
     ],
     stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL (Neon)", "PWA", "Sentry", "Vercel"],
-    liveUrl: "https://afyastock.com",
+    liveUrl: "https://www.afyastock.com",
     githubUrl: "https://github.com/lewisnakhungu/cursor",
     inquiryTopic: "Custom Web App / SaaS",
   },
   {
     id: "taifacare-ext",
     title: "TaifaCare Nurse Suite",
-    tagline: "Cross-browser Manifest V3 enterprise extension with Shadow DOM & FHIR R4",
+    tagline: "Cross-browser Manifest V3 enterprise extension & hospital staff portal",
     category: "browser-enterprise",
     fieldLabel: "Enterprise Extensions",
     domainTag: "Browser Engineering · Hospital EHR",
-    status: "Cross-Browser MV3",
+    status: "Live Portal & MV3",
     accent: "indigo",
     previewType: "taifacare",
+    previewImage: "/previews/taifacare.webp",
+    displayUrl: "taifacare-accelerator.vercel.app",
+    embeddable: true,
     summary:
-      "A Manifest V3 browser extension (Chrome, Edge, Brave & Firefox) that injects an isolated full-screen React 19 workspace directly onto OpenMRS 3.x / KenyaEMR portals — surfacing hospital-scoped ward census, NEWS2 alerts, shift eMAR grids, and zero-hardcoded-UUID ordering.",
+      "A Manifest V3 browser extension (Chrome, Edge, Brave & Firefox) and hospital staff portal that injects an isolated full-screen React 19 workspace directly onto OpenMRS 3.x / KenyaEMR — surfacing hospital-scoped ward census, NEWS2 alerts, shift eMAR grids, and cloud-synced order sets.",
     challenge:
       "Enterprise hospital portals often bury critical shift data behind slow multi-tab screens, creating friction for clinicians who need instant visibility into ward census, overdue medications, and abnormal labs.",
     solution:
-      "Built a zero-conflict Shadow DOM React 19 + TypeScript + Tailwind v4 extension that dynamically discovers facility metadata via OpenMRS REST, enforces mandatory 5-Rights medication verification, flags NEWS2 escalations, and persists administrations to FHIR R4.",
+      "Built a zero-conflict Shadow DOM React 19 + TypeScript + Tailwind v4 extension paired with a live staff distribution portal that dynamically discovers facility metadata via OpenMRS REST, enforces mandatory 5-Rights medication verification, flags NEWS2 escalations, and writes to FHIR R4.",
     highlights: [
       "Shadow DOM isolation cleanly overlays live OpenMRS 3.x portals without CSS collisions",
       "Hospital-scoped ward census with NEWS2 escalation scoring & overdue alerts",
@@ -258,6 +271,7 @@ export const PROJECTS: Project[] = [
       { label: "Safety Gate", value: "NEWS2 + 5-Rights" },
     ],
     stack: ["React 19", "TypeScript", "Tailwind v4", "Vite", "Manifest V3", "OpenMRS REST", "FHIR R4"],
+    liveUrl: "https://taifacare-accelerator.vercel.app",
     githubUrl: "https://github.com/lewisnakhungu/taifacare-ext",
     inquiryTopic: "Browser Extension / Integration",
   },
@@ -271,6 +285,9 @@ export const PROJECTS: Project[] = [
     status: "Live Web App",
     accent: "sky",
     previewType: "telemedx",
+    previewImage: "/previews/telemedx.webp",
+    displayUrl: "telehealth-project.vercel.app",
+    embeddable: true,
     summary:
       "A fast, accessible consumer web application connecting remote patients directly to specialists — combining an interactive symptom triage engine, online appointment booking, browser-native Jitsi Meet video rooms, and post-consultation feedback.",
     challenge:

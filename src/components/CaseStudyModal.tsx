@@ -61,7 +61,7 @@ export function CaseStudyModal({ project, onClose, onSelectProject, onInquire }:
                   {project.fieldLabel}
                 </span>
                 <span className="font-mono text-xs text-neutral-500 dark:text-neutral-400">
-                  {project.domainTag} · {project.status}
+                  {project.domainTag} · {project.status} · 0{currentIndex + 1}/0{PROJECTS.length}
                 </span>
               </div>
               <h3 id="case-study-title" className="mt-2.5 text-2xl font-bold tracking-tight sm:text-3xl">
@@ -79,22 +79,9 @@ export function CaseStudyModal({ project, onClose, onSelectProject, onInquire }:
             </button>
           </div>
 
-          {/* Browser-Framed Preview */}
-          <div className="mt-6 overflow-hidden rounded-xl border border-neutral-200/90 bg-slate-950 p-1.5 shadow-sm dark:border-neutral-800">
-            <div className="flex items-center justify-between px-2.5 py-1.5">
-              <div className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-rose-400/80" />
-                <span className="h-2 w-2 rounded-full bg-amber-300/80" />
-                <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
-              </div>
-              <span className="font-mono text-[10px] text-neutral-400">
-                {project.liveUrl ? project.liveUrl.replace("https://", "") : `${project.id}.internal`}
-              </span>
-              <span className="font-mono text-[10px] text-neutral-500">
-                0{currentIndex + 1} / 0{PROJECTS.length}
-              </span>
-            </div>
-            <ProjectPreview type={project.previewType} />
+          {/* Real Homepage Preview (with Live Interactive iframe toggle when supported) */}
+          <div className="mt-6">
+            <ProjectPreview project={project} interactive />
           </div>
 
           <div className="mt-6 grid grid-cols-3 gap-3">
@@ -167,7 +154,7 @@ export function CaseStudyModal({ project, onClose, onSelectProject, onInquire }:
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-lg bg-slate-950 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-neutral-200"
                 >
-                  Visit Live Product
+                  Visit Live Site
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               )}
@@ -183,9 +170,9 @@ export function CaseStudyModal({ project, onClose, onSelectProject, onInquire }:
                 </a>
               )}
               {project.isPrivateRepo && (
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300/70 bg-amber-50 px-3.5 py-2 text-xs font-medium text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300/70 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
                   <Lock className="h-3.5 w-3.5" />
-                  Private Client Codebase · Walkthrough on Request
+                  Private Codebase
                 </span>
               )}
             </div>

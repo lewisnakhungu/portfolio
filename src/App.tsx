@@ -42,13 +42,6 @@ const SERVICE_ICONS: Record<string, LucideIcon> = {
   "business-sites": Globe,
 };
 
-const FIELD_ICONS: Record<Project["id"], LucideIcon> = {
-  "supreme-power-crm": Briefcase,
-  afyastock: Layers,
-  "taifacare-ext": Blocks,
-  telemedx: Globe,
-};
-
 export function App() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
@@ -215,18 +208,20 @@ export function App() {
                     <div className="mt-4 space-y-2.5">
                       {PROJECTS.map((project) => {
                         const accent = ACCENT_STYLES[project.accent];
-                        const Icon = FIELD_ICONS[project.id] ?? Briefcase;
                         return (
                           <button
                             key={project.id}
                             type="button"
                             onClick={() => setActiveProject(project)}
-                            className={`group flex w-full items-start gap-3 rounded-xl border border-neutral-200/75 bg-[#F8F7F4]/60 p-3 text-left transition hover:-translate-y-0.5 hover:bg-white hover:shadow-xs dark:border-neutral-800/80 dark:bg-white/[0.02] dark:hover:bg-white/[0.04] ${accent.borderHover}`}
+                            className={`group flex w-full items-center gap-3 rounded-xl border border-neutral-200/75 bg-[#F8F7F4]/60 p-2.5 text-left transition hover:-translate-y-0.5 hover:bg-white hover:shadow-xs dark:border-neutral-800/80 dark:bg-white/[0.02] dark:hover:bg-white/[0.04] ${accent.borderHover}`}
                           >
-                            <div
-                              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${accent.iconBox}`}
-                            >
-                              <Icon className="h-4 w-4" />
+                            <div className="relative h-12 w-[76px] shrink-0 overflow-hidden rounded-lg border border-neutral-200/90 bg-neutral-900 dark:border-neutral-700">
+                              <img
+                                src={project.previewImage}
+                                alt={`${project.title} homepage preview`}
+                                loading="eager"
+                                className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105"
+                              />
                             </div>
                             <div className="min-w-0 flex-1">
                               <div className="flex items-center justify-between gap-2">
@@ -241,7 +236,7 @@ export function App() {
                                 {project.tagline}
                               </p>
                             </div>
-                            <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-neutral-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-slate-900 dark:group-hover:text-white" />
+                            <ArrowUpRight className="h-4 w-4 shrink-0 text-neutral-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-slate-900 dark:group-hover:text-white" />
                           </button>
                         );
                       })}
@@ -342,27 +337,10 @@ export function App() {
                             </span>
                           </div>
 
-                          <button
-                            type="button"
-                            onClick={() => setActiveProject(project)}
-                            className="relative block w-full overflow-hidden rounded-xl border border-neutral-200/80 bg-slate-950 p-1 text-left transition duration-300 group-hover:scale-[1.01] dark:border-neutral-800"
-                            aria-label={`Inspect ${project.title} case study`}
-                          >
-                            <div className="flex items-center justify-between px-2 py-1">
-                              <div className="flex items-center gap-1">
-                                <span className="h-1.5 w-1.5 rounded-full bg-rose-400/80" />
-                                <span className="h-1.5 w-1.5 rounded-full bg-amber-300/80" />
-                                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/80" />
-                              </div>
-                              <span className="font-mono text-[10px] text-neutral-400">
-                                {project.liveUrl ? project.liveUrl.replace("https://", "") : `${project.id}.private`}
-                              </span>
-                              <span className="font-mono text-[10px] text-neutral-500 opacity-0 transition group-hover:opacity-100">
-                                Inspect ↗
-                              </span>
-                            </div>
-                            <ProjectPreview type={project.previewType} compact />
-                          </button>
+                          <ProjectPreview
+                            project={project}
+                            onInspect={() => setActiveProject(project)}
+                          />
 
                           <div className="mt-5">
                             <div className="font-mono text-[11px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
